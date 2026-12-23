@@ -1,16 +1,41 @@
-## Hi there 👋
+### Олег Бахимов — AI-архитектор и интеграционный инженер
 
-<!--
-**TomRusski/TomRusski** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Казань (часовой пояс МСК), ИП. 26 лет в разработке корпоративных систем, последние 2,5 года — генеративный ИИ в production.
+Делаю LLM-агентов и RAG для закрытых контуров, интеграции через REST/webhooks/tool calling, проектирование БД.
+Довожу до эксплуатации, а не до демо: evals / LLM-as-Judge, мониторинг и регрессии качества, себестоимость единицы результата, регламент для передачи процесса.
+Коммерческий код — в приватных репозиториях заказчиков и под NDA. Здесь выложены демо на синтетических данных.
+Связь: al@ai-neural.ru · Telegram [@le_go_v](https://t.me/le_go_v)
 
-Here are some ideas to get you started:
+---
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+#### Что посмотреть
+
+| Проект | Что показывает | Чем проверяется |
+|---|---|---|
+| [**CheckStock**](https://github.com/TomRusski/checkstock) — «где сейчас товар» | Остатки по складам фулфилмента: FBS/FBO, резервы, перемещения, товар в пути по документам. Остатки — проекция append-only журнала двойной записи, а не поля с числами | 76 тестов на реальном PostgreSQL, покрытие 95%, 5 инвариантов сходимости, идемпотентность подтверждений, тест конкурентности |
+| [**Deterministic retrieval**](https://github.com/TomRusski/deterministic-retrieval-demo) — воспроизводимый расчёт сумм | Одна хозяйственная операция — одна сумма: исправленный УПД заменяет исходный, повторный скан отсекается, авансовый счёт-фактура не складывается с отгрузочным. Паспорт выборки и отчёт расхождений | Контраст режимов: «сломанный» контур даёт разные суммы на одинаковых запросах, детерминированный — 1 уникальный результат за 20 прогонов; 11 тестов |
+| [**Генератор карточек товаров**](https://github.com/TomRusski/product-card-ai-assistant) | SEO-заголовок, описание, характеристики, поисковые запросы + отдельный блок «каких данных не хватает». Модель не выдумывает характеристики | Pydantic-валидация, structured output, retry-клиент, примеры входа/выхода в `output/` |
+
+CI CheckStock: [![CI](https://github.com/TomRusski/checkstock/actions/workflows/ci.yml/badge.svg)](https://github.com/TomRusski/checkstock/actions/workflows/ci.yml)
+
+Демо-стенд CheckStock в браузере — доступ высылаю по запросу (стенд закрыт авторизацией, данные синтетические и сбрасываются ночью).
+
+---
+
+#### Стек
+
+**Backend:** Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic v2, asyncio/asyncpg, PostgreSQL (pgvector), Redis
+**AI/LLM:** LLM API, RAG, structured output, tool calling, MCP-серверы, LangChain/LangGraph, LLM-as-Judge / evals, observability
+**Инфраструктура:** Linux, Docker / Docker Compose, Nginx, Git/GitHub Actions, PostgreSQL-триггеры и ограничения как слой гарантий
+**Автоматизация:** n8n, webhooks, REST API, Telegram Bot API (aiogram), Google Sheets API
+**Frontend:** TypeScript, JavaScript, Vue/React/Next.js, HTML/CSS, Figma
+
+#### Как я работаю с кодом, который написал ИИ
+
+ИИ — ускоритель каркаса и boilerplate. Модель данных, правила предметной области и границы допустимых операций проектирую до кода.
+Результат считается готовым, когда есть четыре артефакта: измеримое качество (evals), мониторинг и регрессии, посчитанная себестоимость, регламент для другого специалиста.
+Пример разбора «что сгенерировал ИИ и какие дефекты я нашёл руками» — раздел 6 в README CheckStock.
+
+#### Контакты
+
+al@ai-neural.ru · Telegram [@le_go_v](https://t.me/le_go_v) · Казань, удалённо
